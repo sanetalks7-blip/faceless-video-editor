@@ -1,0 +1,18 @@
+# keys and private files
+.env
+.env.*
+*.key
+*.pem
+credentials*.json
+references/topic-sheets.md
+
+# media, models and caches never belong in the skill
+*.mp4
+*.mp3
+*.wav
+*.m4a
+*.onnx
+scripts/models/
+__pycache__/
+node_modules/
+.DS_Store
