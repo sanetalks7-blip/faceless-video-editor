@@ -131,8 +131,10 @@ Write `output/credits.txt` from `sources.csv` (include required credits such as 
 - that you checked frames and levels, not how it feels in motion, so they should watch it through;
 - Premiere: on-screen text is markers, not finished titles. CapCut: the MP4 is flat; the numbered shots are what they adjust.
 
-### 11. Music (only when the user asks, after the picture is approved)
-Offer 4-5 slow samples under the same 40 s of the video at the same level, name a favourite, and let the user choose. You can't hear music: say you chose from the composer's speed and mood notes and from measurements. For a long video use two or three tracks by mood (main bed, lighter stories, sad endings), not one loop. Write `music/cues.json`, run `scripts/music.py`, and add the licence credit. Sources, levels and the cue format: `references/music.md`.
+### 11. Music
+**Penalty Box Files: the music is locked.** Always the same six tracks, never offer or try others. Run `scripts/lock_music.py`, then `scripts/music.py` (it refuses any other track), and add the licence credit. Track list, levels and the cue format: `references/music.md`.
+
+Another channel with no locked music yet: offer 4-5 slow samples under the same 40 s of the video at the same level, name a favourite, and let the user choose. You can't hear music: say you chose from the composer's notes and from measurements. For a long video use two or three tracks by mood, not one loop.
 
 ### 12. Deliver
 - Write `output/credits_youtube.txt` too: YouTube descriptions stop at 5,000 characters, and the full credits usually don't fit. Keep the music licence and the photographers' names for CC BY / BY-SA photos (look them up; the site name alone is not enough).
@@ -181,6 +183,7 @@ Copy them into the project's `scripts/` at the start (`cp -n <skill>/scripts/*.p
 | `finish.sh` | Copy it to the video's folder: join, retime, checks, music and preview in one go. |
 | `grids.py`, `sheets.py` | 16 stamped frames per source; an entry's review sheets on one picture. |
 | `transcribe_chunk.py`, `join_voice.py` | Time voice parts in parallel, then join them and fill in skipped headings. |
+| `lock_music.py` | Copies the channel's six locked tracks into the video and writes `music/cues.json`; `--check` verifies them. |
 | `music.py` | Lays the tracks in `music/cues.json` under the voice and copies the picture untouched to `output/video_final_music.mp4`. Run it after `final.py`. |
 | `publish.py` | `login`, `check`, `run VIDEO --title "..."`: Drive upload that resumes, link sharing, link in the topic sheet. |
 | `gnews.py` | Google News Archive: finds and downloads old newspaper pages. Skip newspapers if nothing turns up quickly. |

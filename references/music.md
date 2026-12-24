@@ -5,8 +5,20 @@
 - **Incompetech** (Kevin MacLeod): free for monetized videos with credit (CC BY 4.0). `https://incompetech.com/music/royalty-free/pieces.json` lists every track's bpm, length, feel and instruments, so filter there first. Files: `https://incompetech.com/music/royalty-free/mp3-royaltyfree/<filename>`. `Lost Time.mp3` failed to download.
 - YouTube Audio Library needs the user's sign-in.
 
-## LOCKED (user, 2026-12-23)
-Every Penalty Box Files video uses the tracks of videos 2 and 3: Long Note Four, Night on the Docks (sax and piano), Wounded, Cryptic Sorrow, At Rest. Copy the last video's `music/cues.json` and move the times. Never change the music for variety.
+## LOCKED (user, 2026-12-23, again 2026-12-24)
+Every Penalty Box Files video uses these six tracks, all Kevin MacLeod. Never offer others, never change the music for variety. Only the user can change this.
+
+| key | track | used for |
+|---|---|---|
+| `long_note` | Long Note Four | intro and the last entry (main bed) |
+| `docks_sax`, `docks_piano` | Night on the Docks, sax and piano | party and drinking stories |
+| `wounded` | Wounded | injuries, downfalls |
+| `cryptic` | Cryptic Sorrow | the darkest entry in the middle |
+| `at_rest` | At Rest | deaths, getting sober, the outro |
+
+- The exact files are in the skill: `assets/music/`. Don't download them again: the site now serves different encodes of three of them.
+- `python3 scripts/lock_music.py` copies them into the video and writes `music/cues.json` from the parts, in the order of videos 3 and 4. Swap keys between entries if a story's mood asks for it.
+- `music.py` stops if any other file is used. For another channel only, put `"unlocked": "<why>"` in its `cues.json`.
 
 ## Taste so far (NHL dark-side list, 2026-12-20)
 The user wants very slow and quiet. Approved mix: Long Note Four (main, no beat), Night on the Docks, sax and piano versions (lighter drinking and party stories), At Rest (getting sober, deaths, closing).

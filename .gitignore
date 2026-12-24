@@ -16,3 +16,6 @@ scripts/models/
 __pycache__/
 node_modules/
 .DS_Store
+
+# the locked music is the one exception (CC BY 4.0, see assets/music/CREDITS.txt)
+!assets/music/*.mp3

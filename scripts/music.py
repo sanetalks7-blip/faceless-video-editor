@@ -12,6 +12,7 @@ def lufs(f):
 def pcm_lufs(x):
     p = subprocess.run(["ffmpeg", "-hide_banner", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-af", "ebur128", "-f", "null", "-"], input=x.astype(np.float32).tobytes(), capture_output=True).stderr.decode()
     return float(re.findall(r"I:\s+(-?[\d.]+)", p)[-1])
+import lock_music; lock_music.check(C)  # the channel's tracks never change
 T, pos = {}, {}
 for k, t in C["tracks"].items():
     raw = ff("-i", t["file"], "-af", "acompressor=threshold=-30dB:ratio=2.5:attack=200:release=1500", "-ar", SR, "-ac", 2, "-f", "f32le", "-", capture_output=True).stdout
