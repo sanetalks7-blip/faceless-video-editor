@@ -46,7 +46,7 @@ Only on the first video or when the user asks (new samples or a new niche).
 - Write `style-notes.md`: pace, media mix, look, text style, and which media routes (step 8) the niche uses. Delete the downloaded videos; keep notes and grids.
 
 ### 3. Ask two things
-**a) The voiceover.** A finished file (copy/convert to `script/voiceover.mp3`, ask for the script too) or made with a voice service. For a service: save `script/script.txt` (spoken words only), use or write `scripts/voiceover.py`, key in `.env` that the user fills (never ask for a key in chat; `.env` in `.gitignore`), list a few voices, and before generating show the voice, character count and credit cost and wait for a yes. If the service returns word timings, save them to `transcript/words.json`.
+**a) The voiceover.** A finished file (copy/convert to `script/voiceover.mp3`, ask for the script too) or made with a voice service. For a service: save `script/script.txt` (spoken words only), use or write `scripts/voiceover.py`, key in `.env` that the user fills (never ask for a key in chat; `.env` in `.gitignore`), use the channel's fixed voice from `references/voice.md` (Penalty Box Files = Mike; list a few voices only for a channel that has none there), and before generating show the voice, character count and credit cost and wait for a yes. If the service returns word timings, save them to `transcript/words.json`.
 
 If the user asks you to write the script (for example from a competitor's video), write it in your own words, never copy theirs, and fact-check every claim: competitor scripts contain errors (on video 1 the competitor credited a player with a trophy that did not exist in his era).
 

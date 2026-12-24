@@ -10,7 +10,7 @@ Video 1 (2026-12-18): Guy Lafleur, 69 s test, NHL career-story niche (reference 
 
 ## Voice
 - "GenAI Pro" is the Lumenon API (https://lumenon.ai/api), an ElevenLabs reseller. About 1 credit per character. The task response has a `subtitle` field, but it came back empty: no word timings, so transcribe.
-- The voices endpoint returns noisy results; filter by locale. English documentary narrators: Wade (7vpHuImRrAohCnXor07P, warm, American, chosen), Alan, Theo, Larry, Average Joe.
+- The voices endpoint returns noisy results; filter by locale. English documentary narrators: Wade (7vpHuImRrAohCnXor07P, warm, American, chosen for video 1 only; the current voice is in `voice.md`), Alan, Theo, Larry, Average Joe.
 - Wade comes in at about -28 LUFS with bass-heavy peaks. Gain plus a -1 dBTP limiter tops out near -15.6 LUFS; loudnorm and compressor chains reached only -15 to -16.6. Report the level and let the user choose; they kept -15.6.
 - faster-whisper misspells names ("Thurso" heard as "Terceau"): list such names for the user to check by ear.
 
