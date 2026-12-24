@@ -5,6 +5,9 @@
 - **Incompetech** (Kevin MacLeod): free for monetized videos with credit (CC BY 4.0). `https://incompetech.com/music/royalty-free/pieces.json` lists every track's bpm, length, feel and instruments, so filter there first. Files: `https://incompetech.com/music/royalty-free/mp3-royaltyfree/<filename>`. `Lost Time.mp3` failed to download.
 - YouTube Audio Library needs the user's sign-in.
 
+## LOCKED (user, 2026-12-23)
+Every Penalty Box Files video uses the tracks of videos 2 and 3: Long Note Four, Night on the Docks (sax and piano), Wounded, Cryptic Sorrow, At Rest. Copy the last video's `music/cues.json` and move the times. Never change the music for variety.
+
 ## Taste so far (NHL dark-side list, 2026-12-20)
 The user wants very slow and quiet. Approved mix: Long Note Four (main, no beat), Night on the Docks, sax and piano versions (lighter drinking and party stories), At Rest (getting sober, deaths, closing).
 

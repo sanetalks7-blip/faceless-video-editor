@@ -28,6 +28,8 @@ CLAUDE.md      setup facts, source lessons, the user's corrections (read and kee
 
 If the user works from a topic sheet, `references/topic-sheets.md` (a private file kept out of the repo; it may be missing) says where it is and how to read it.
 
+**Main goal: every video looks a little different.** Before editing, re-study 2–4 recent competitor videos, add 2–3 new treatments, vary the existing ones, and log them in `references/variety.md` (read it first; it also lists the effects toolbox). Never hold a low-quality image still for 2–3 s.
+
 At the start of every video: read `CLAUDE.md` and `style-notes.md` if they exist, and check `~/media-library/library.csv` before searching the web. Every used file (downloaded or generated) is logged in `sources.csv`, because every creator is credited in the video description.
 
 ## The steps
@@ -100,15 +102,17 @@ Rules for every finish:
 - The voiceover is the master track: never cut, stretch or move it. Every shot starts and ends at its beat time, snapped to whole frames at 30 fps, 1920x1080 unless the user asks for vertical.
 - A short clip is slowed slightly (setpts) to cover its shot, never frozen on its last frame.
 - Photos, stills and archive photos held still inside films get a slow push, pull or pan, never the same move twice in a row. Important photos get a 2.5D move (`scripts/parallax.py`, Depth Anything V2 Small only: the larger models are non-commercial). Article screenshots get their key sentence highlighted.
+- Variety effects from video 3 (number cards, caption styles, punch phrases, transitions, freeze/slow-mo, parallax): see the toolbox in `references/variety.md`; part.py fills in most automatically.
 - Card effects (approved by the user on video 1, learned from a competitor), used sparingly so the real footage still carries the video: about one shot in four, never two cards in a row. Full-screen text cards (headline, paper) at most one per 30 s; prefer photo cards of the subject.
   - **Photo card** for photos only (including archive photos filmed inside documentaries): printed card with a white border, drop shadow and 1–2° tilt over a blurred, darkened copy of itself; the card drifts and grows ~4%, the background moves less. Not for game footage.
   - **Headline card** for one strong statement line: navy background with a row of stadium lights, small yellow name label, big white condensed caps, each word appearing as the voice says it.
   - **Paper strips** for a sentence worth stressing (good where footage is only a stand-in): torn white strips on dark wood, key words in red, each strip dropping in on its first word.
   - **Counter**: the spoken number in a caption counts up (1 → 5 cups, 1908 → 1951) while the caption types on.
+  - **Evidence presets** (approved 2026-12-23): LED number, score, ticket date, word-by-word quote, photo + facts, highlighted newspaper, ledger, table, and overlays including a circle that follows the player. Use them when a line needs one (a date, number, quote, document, new person, or soft footage), at most about 30-35% graphics: `references/presets.md`.
   - **Film texture** over the finished video: dust specks, fine grain, soft vignette.
 - On-screen text only for numbers, dates and names that are spoken.
 - Text style (chosen by the user on video 1, style 4 "classic documentary serif"): Baskerville Bold in title case, white with a soft shadow, top-left, typed on, with a thin red rule under it once typed. Name card: the name in large Baskerville Bold, lower left, thin red rule, fades in. Headline card: dark warm card, small gold caps label, the line in Baskerville Bold Italic (cream), words on the voice. Paper strips also use Baskerville Bold. If the user wants a different look, mock up 4–5 numbered style packs on the video's own shots (caption on footage, caption on a photo card, headline, name card) and let them pick a number.
-- Sound: voice to about -14 LUFS, no music unless the user supplies a track they have the right to use. Some voices cannot reach -14 without heavy limiting; report the level you got and let the user choose (on video 1 they kept -15.6).
+- Sound: voice to about -14 LUFS. Music always goes under the finished video (step 11, music.py, `dips` before each number card), plus the sound layer part.py builds: synthesised whooshes/impacts/paper (`fx.sfx`) on effects and the clip's own sound on `sound` shots. Some voices cannot reach -14 without heavy limiting; report the level you got and let the user choose (on video 1 they kept -15.6).
 
 Build in code with `scripts/build.py` (one segment per shot at the exact frame count, joined over the voice). Per-video settings go in `transcript/build.json`: flashes, logo crops, photo moves, moves for still archive photos, premade segments (parallax, map), name cards, and the card effects (`photo_card`, `headline`, `paper`, `count`, `texture`; see the comments at the top of `build.py`). Render the map zoom with `scripts/map_zoom.py` and 2.5D moves with `scripts/parallax.py` into `output/shots_build/` first.
 
@@ -133,7 +137,7 @@ Offer 4-5 slow samples under the same 40 s of the video at the same level, name 
 ### 12. Deliver
 - Write `output/credits_youtube.txt` too: YouTube descriptions stop at 5,000 characters, and the full credits usually don't fit. Keep the music licence and the photographers' names for CC BY / BY-SA photos (look them up; the site name alone is not enough).
 - Always give the full file's path as well as the small preview, and say which is which. Suggest uploading as unlisted first to see copyright claims.
-- Uploading to Google Drive and linking in the topic sheet: `references/delivery.md`.
+- Upload to Google Drive and link it in the topic sheet with `scripts/publish.py`: `references/delivery.md`.
 
 ## Long list videos: build in parts
 For a video over about 5 minutes with separate entries, after the opening is approved:
@@ -141,7 +145,8 @@ For a video over about 5 minutes with separate entries, after the opening is app
 2. Check that the plans' start and end times meet with no gap or overlap.
 3. `scripts/part.py <entry>` builds one entry in `parts/<entry>/`, re-rendering only shots that changed. Run renders one after another, not at once.
 4. Look at every review sheet yourself, fix the plan file, run it again, then send the part's preview. If the user said not to wait for approval, keep going.
-5. Write `transcript/parts.json` and run `scripts/final.py --check`, then `scripts/final.py`, then `scripts/check_final.py output/video_final.mp4`. Give every shot it reports as still a slow move.
+5. Write `transcript/parts.json` and run `scripts/final.py --check`, then `scripts/final.py`, then `scripts/check_final.py output/video_final.mp4`.
+6. **Fixes after the full render:** re-render only the changed shots (`part.py <entry> --only N`). The final join still re-encodes the whole video (about 12 min for 21 min); `final.py --splice` is unfinished (a stream-copy join shifted frames in testing) and refuses to run. Tell the user the time up front.
 
 ## When to stop for the user
 Only for: sample links and confirming the style (step 2), the answers in step 3, the idea table (step 7), every cost approval (voice, images, video), picking a tool in a bake-off, creating accounts and putting keys in `.env`, a password or permission popup, any click in Premiere, the media table (step 8), and the first minute (step 9). If something fails twice, stop and say what failed.
@@ -171,6 +176,12 @@ Copy them into the project's `scripts/` at the start (`cp -n <skill>/scripts/*.p
 | `check_final.py` | Length, loudness, black gaps and shots that sit still, measured on the full-quality file. |
 | `check_repeats.py` | `--from N --to N`: flags the same image used twice. |
 | `upscale.py` | `image IN OUT` / `clip IN OUT`: Real-ESRGAN x4 (ONNX) sharpening. Model path is in the file's header; see `references/setup.md`. |
+| `presets.py` | Evidence cards and overlays, called by `build.py` (plan keys `card`, `over`, `color`). Needs `opencv-python-headless` for the circle. See `references/presets.md`. |
+| `retime.py` | Closes one-frame timestamp gaps after the join without re-encoding, so the picture stays on the voice. |
+| `finish.sh` | Copy it to the video's folder: join, retime, checks, music and preview in one go. |
+| `grids.py`, `sheets.py` | 16 stamped frames per source; an entry's review sheets on one picture. |
+| `transcribe_chunk.py`, `join_voice.py` | Time voice parts in parallel, then join them and fill in skipped headings. |
 | `music.py` | Lays the tracks in `music/cues.json` under the voice and copies the picture untouched to `output/video_final_music.mp4`. Run it after `final.py`. |
+| `publish.py` | `login`, `check`, `run VIDEO --title "..."`: Drive upload that resumes, link sharing, link in the topic sheet. |
 | `gnews.py` | Google News Archive: finds and downloads old newspaper pages. Skip newspapers if nothing turns up quickly. |
 | `fx.py` | Card effects that `build.py` calls: `photo_card`, `headline`, `paper`, `dust_loop`; `ensure_fonts()` saves Baskerville Bold / Bold Italic out of the Mac's .ttc (needs `fonttools`). Backgrounds and fonts are generated once into `images/fx/`. |

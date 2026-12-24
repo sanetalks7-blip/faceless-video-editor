@@ -34,10 +34,19 @@ for j, (st, k) in enumerate(cues):
     s *= 10 ** ((C["level"] - pcm_lufs(s)) / 20)
     fi, fo = int(2.5 * SR), int(3 * SR); s[:fi] *= np.linspace(0, 1, fi)[:, None]; s[-fo:] *= np.linspace(1, 0, fo)[:, None]
     bed[a:b] += s; print(f"{int(st // 60)}:{st % 60:04.1f} {k} {en - st:.0f}s")
+for t in C.get("dips", []):  # music drops out just before a number card / key line and comes back after it
+    a, b, c, d = (int(max(0, x) * SR) for x in (t - 1.6, t - 0.5, t + 1.4, t + 3.2))
+    if b > a: bed[a:b] *= np.linspace(1, 0, b - a)[:, None]
+    bed[b:c] = 0
+    if d > c: bed[c:d] *= np.linspace(0, 1, min(d, len(bed)) - c)[:, None]
 r = [20 * np.log10(np.sqrt((bed[i:i + SR] ** 2).mean()) + 1e-9) for i in range(0, len(bed) - SR, SR)]
 print("quiet seconds:", [(i, round(v)) for i, v in enumerate(r) if v < -52 and 2 < i < len(r) - 3]); print("loud seconds:", [(i, round(v)) for i, v in enumerate(r) if v > -27])
 bed.tofile(ROOT / "output/_bed.f32")
 vi, _ = lufs("script/voiceover.mp3")
+SFX = (ROOT / "output/sfx_bed.f32").exists()
+if SFX:  # sound effects and clip sound from final.py ride with the music bed
+    fxb = np.fromfile(ROOT / "output/sfx_bed.f32", np.float32).reshape(-1, 2)[: len(bed)]; bed[: len(fxb)] += fxb
+bed.tofile(ROOT / "output/_bed.f32")
 ff("-i", "output/video_final.mp4", "-i", "script/voiceover.mp3", "-f", "f32le", "-ar", SR, "-ac", 2, "-i", "output/_bed.f32", "-filter_complex",
    f"[1:a]aresample=192000,volume={-14 - vi + 0.3:.2f}dB,alimiter=limit=0.85:level=false:attack=2:release=60,aresample={SR},pan=stereo|c0=0.76*c0|c1=0.76*c0[v];[v][2:a]amix=inputs=2:duration=first:normalize=0,aresample=192000,alimiter=limit=0.85:level=false:attack=2:release=60,aresample={SR}[a]",
    "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", "output/video_final_music.mp4")

@@ -31,6 +31,7 @@ Project folder: <absolute path>. You find footage and write a shot plan for: <en
  "weak": ["time: what is missing and what you used instead"]}
 ```
 - `kind`: clip, still (a frame of a video) or photo. `pick.end` overrides a false scene cut. `"no_time": true` on a source leaves the time out of its credit link (for a trimmed download).
+- `fx.card` / `fx.over` (LED number, score, ticket, quote, photo + facts, newspaper, ledger, table, player circle): only when the line needs one; read references/presets.md for the choice, limits and format.
 - `fx`: `photo_move: ["push"|"pull", null or [x0,y0,x1,y1]]`, `photo_card: {"tilt": 1.2, "drift": -1}`, `clip_move: "push"|"pull"|"pan"`, `count: [0, 32]` (the caption must contain the plain number; a comma breaks it), `logo_crop: "crop=iw*0.8:ih*0.8:0:0"` (clips only; crop stills with the photo_move box), `headline: {"label", "lines"}`, `paper: {"label", "strips", "red"}`.
 - A beat starts 0.08 s before its first word. Entries must meet exactly. The last entry ends at the voice file's real length, not at the last word's time.
 - The "Number N" heading may be missing from words.json: check by ear or transcribe those seconds again.

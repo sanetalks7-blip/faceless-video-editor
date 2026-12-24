@@ -32,7 +32,14 @@ def call(path, body=None):
     r = urllib.request.Request(API + path, data=json.dumps(body).encode() if body else None,
                                headers={"Authorization": "Bearer " + k, "User-Agent": UA, "Content-Type": "application/json"})
     try:
-        return json.load(urllib.request.urlopen(r, timeout=60))
+        for wait in (10, 20, 40, 60, 60, 0):  # reads survive a short outage; paid requests (body) are never re-sent
+            try:
+                return json.load(urllib.request.urlopen(r, timeout=60))
+            except urllib.error.HTTPError as e:
+                if body or e.code < 500 or not wait: raise
+            except (urllib.error.URLError, TimeoutError) as e:
+                if body or not wait: sys.exit(f"{path}: no connection ({e})")
+            time.sleep(wait)
     except urllib.error.HTTPError as e:
         sys.exit(f"{path}: HTTP {e.code} {e.read(300).decode(errors='replace').replace(k, '***')}")
 
@@ -129,8 +136,17 @@ def make(a):
         sys.exit(f"{len(t)} characters, about {need} of {before:.0f} credits. Re-run with --yes after the user agrees.")
     work = ROOT / "script" / ("parts" if stem == "voiceover" else f"parts_{stem}"); work.mkdir(exist_ok=True)
     files, words, offset, have_times = [], [], 0.0, True
-    for i, p in enumerate(parts(t), 1):
-        f, r = gen_part(i, p, a, work)
+    # every part is sent at once: the service can hold a single part for many minutes
+    from concurrent.futures import ThreadPoolExecutor
+    def safe(ip):
+        try: return gen_part(*ip, a, work)
+        except SystemExit as e: return e
+    with ThreadPoolExecutor(8) as ex:
+        done = list(ex.map(safe, enumerate(parts(t), 1)))
+    bad = [str(d) for d in done if isinstance(d, SystemExit)]
+    if bad:
+        sys.exit("\n".join(bad))
+    for f, r in done:
         files.append(f)
         w = timings(r)
         if w is None: have_times = False
